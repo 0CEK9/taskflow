@@ -1,8 +1,8 @@
 package pl.taskflow.config;
 
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -32,7 +32,10 @@ public class SecurityConfig {
                         .requestMatchers("/", "/index.html", "/register.html", "/styles.css", "/auth.css", "/app.js", "/register.js", "/api/v1/auth/register", "/favicon.ico").permitAll()
                         .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                         .anyRequest().authenticated())
-                .httpBasic(Customizer.withDefaults())
+                // Keep Basic authentication for the app's fetch-based sign-in flow, but
+                // omit WWW-Authenticate so browsers do not show their native login prompt.
+                .httpBasic(basic -> basic.authenticationEntryPoint((request, response, exception) ->
+                        response.sendError(HttpServletResponse.SC_UNAUTHORIZED)))
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .build();
