@@ -1,6 +1,6 @@
 # TaskFlow Supabase and Render deployment
 
-This document covers the steps that need a real Supabase project and Render account. The Supabase project exists and its SQL setup is applied, but no public application URL has been verified yet. The local Spring Boot profile uses H2 and does not require Supabase credentials.
+This document covers the steps that need a real Supabase project and Render account. The Supabase project and SQL setup are live, and the static demo is deployed. The Spring Boot service still has no verified public URL. The local Spring Boot profile uses H2 and does not require Supabase credentials.
 
 ## Production layout
 
@@ -23,7 +23,7 @@ The first script creates an empty production application schema. It does not cre
 ## 2. Configure and publish the direct Supabase demo
 
 1. In **Project Settings → API**, copy the project URL and the publishable key. These are client configuration values; do not use the legacy secret key or `service_role` key.
-2. Before public deployment, publish only the static source. The repository includes `.github/workflows/deploy-supabase-pages.yml`, which deploys `examples/supabase-demo/` to GitHub Pages on a push to `main`. For each repository copy, open **Settings → Pages**, choose **GitHub Actions** as the source, then run the workflow. The workflow output contains the actual site URL; do not guess it. Add that exact URL and the local test URL (`http://localhost:5500/**`) under Supabase Auth's allowed redirect URLs. Keep the Supabase site URL pointed at the real Pages URL.
+2. Before public deployment, publish only the static source. The repository includes `.github/workflows/deploy-supabase-pages.yml`, which deploys `examples/supabase-demo/` to GitHub Pages on a push to `main`. For each repository copy, open **Settings → Pages**, choose **GitHub Actions** as the source, then run the workflow. The workflow completed successfully, and the deployed page returned HTTP 200 on 2026-12-07 at `https://73454tughan.github.io/taskflow/`. Add that exact URL and the local test URL (`http://localhost:5500/**`) under Supabase Auth's allowed redirect URLs. Keep the Supabase site URL pointed at the real Pages URL.
 
 3. Start the static site locally with:
 
@@ -84,8 +84,8 @@ order by tablename, policyname;
 
 ## Current deployment status
 
-- Supabase project and SQL setup: complete. One account has signed in through the local demo. Two-user RLS runtime verification is not complete because a second confirmed account has not been used.
-- GitHub CLI: authenticated as `73454tughan`. This checkout began without Git history; the initial publication will not establish prior individual contributions. The repository and Pages site have not yet been created or deployed.
+- Supabase project and SQL setup: complete. One account has signed in through the local demo. The local demo has one signed-in account; two-user RLS runtime verification is not complete because a second confirmed account has not been used. Add `https://73454tughan.github.io/taskflow/**` under Supabase Auth Redirect URLs and set the Site URL to `https://73454tughan.github.io/taskflow/` before production sign-up testing.
+- GitHub CLI: authenticated as `73454tughan`. This checkout began without Git history; the initial publication will not establish prior individual contributions. Public repository: `https://github.com/73454tughan/taskflow`. The Pages site is deployed at `https://73454tughan.github.io/taskflow/` and returned HTTP 200.
 - Render: not authenticated or deployed.
-- Spring Boot and GitHub Pages: no verified public URLs yet. Record real URLs and observed health checks here only after deployment.
+- GitHub Pages: live at `https://73454tughan.github.io/taskflow/` (HTTP 200). Spring Boot: no verified public URL yet; record the real URL and health check after deployment.
 - Video upload and course portal submission remain account-holder actions; this workspace contains no upload or submission receipt.
