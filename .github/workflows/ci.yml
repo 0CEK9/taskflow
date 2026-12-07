@@ -16,4 +16,4 @@ jobs:
           cache: maven
       - name: Run Spring Boot API tests
         working-directory: examples/backend
-        run: ./mvnw -B test
+        run: bash ./mvnw -B test
