@@ -1,0 +1,42 @@
+{
+  "pdf": "presentation.pdf",
+  "audio_manifest": ".run/narration/manifest.json",
+  "narration_dir": ".run/narration",
+  "rendered_slides_dir": ".run/rendered-slides",
+  "demo_dir": ".run/demo-clips",
+  "output": ".run/final/taskflow-presentation.mp4",
+  "minimum_seconds": 7200,
+  "target_min_seconds": 7500,
+  "target_max_seconds": 7800,
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "video_codec": "libx264",
+    "preset": "veryfast",
+    "crf": 24,
+    "audio_codec": "aac",
+    "audio_bitrate": "192k",
+    "audio_rate": 48000
+  },
+  "demo_slots": [
+    {
+      "after_slide": 32,
+      "filename": "01-taskflow-ui-crud.mp4",
+      "title": "TaskFlow UI, CRUD and filters",
+      "target_seconds": 921
+    },
+    {
+      "after_slide": 38,
+      "filename": "02-api-database-tests.mp4",
+      "title": "REST API, SQL and automated tests",
+      "target_seconds": 600
+    },
+    {
+      "after_slide": 45,
+      "filename": "03-supabase-rls-deployment.mp4",
+      "title": "Supabase RLS and deployment verification",
+      "target_seconds": 600
+    }
+  ]
+}

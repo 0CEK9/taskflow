@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow direct Supabase demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="demo-shell">
+    <header class="demo-header">
+      <a class="brand" href="./"><span class="brand-mark"><i></i><i></i><i></i></span><span>taskflow</span></a>
+      <span class="mode-label"><i></i> DIRECT SUPABASE MODE</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">BACKEND-AS-A-SERVICE DEMO</div>
+      <h1>Same tasks.<br><em>Fewer backend layers.</em></h1>
+      <p>This page calls Supabase Auth and the generated PostgREST API directly from your browser. The database policies still decide which rows each account can see.</p>
+    </section>
+
+    <section class="setup" id="setup-panel">
+      <div class="setup-title"><span>01</span><div><h2>Connect a Supabase project</h2><p>Use your project URL and publishable key. These values identify the project; account access comes from sign-in and row-level security.</p></div></div>
+      <div class="setup-fields">
+        <label>Project URL<input id="project-url" placeholder="https://your-project.supabase.co" autocomplete="url"></label>
+        <label>Publishable key<input id="publishable-key" placeholder="sb_publishable_…" autocomplete="off"></label>
+        <button id="connect" class="primary" type="button">Connect</button>
+      </div>
+      <small class="security-note">Never paste a secret or service_role key here. This demo keeps configuration in page memory only.</small>
+    </section>
+
+    <section class="auth-section" id="auth-panel" hidden>
+      <div class="setup-title"><span>02</span><div><h2>Sign in to your private workspace</h2><p>Create a second account later to verify that RLS hides this user's rows.</p></div></div>
+      <div class="setup-fields">
+        <label>Email<input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required minlength="8"></label>
+        <div class="auth-buttons"><button id="sign-in" class="primary" type="button">Sign in</button><button id="sign-up" class="secondary" type="button">Create account</button></div>
+      </div>
+    </section>
+
+    <section class="tasks-section" id="tasks-panel" hidden>
+      <div class="tasks-top">
+        <div><div class="eyebrow">YOUR PRIVATE DATA</div><h2>My tasks <span id="user-email"></span></h2></div>
+        <button id="sign-out" class="secondary" type="button">Sign out</button>
+      </div>
+
+      <form id="task-form" class="task-form">
+        <label class="visually-hidden" for="task-title">Task title</label>
+        <input id="task-title" placeholder="Add a task…" maxlength="120" required>
+        <label class="visually-hidden" for="task-description">Description</label>
+        <input id="task-description" placeholder="Description (optional)" maxlength="1000">
+        <label class="visually-hidden" for="task-category">Category</label>
+        <select id="task-category" aria-label="Category" required></select>
+        <label class="visually-hidden" for="task-priority">Priority</label>
+        <select id="task-priority" aria-label="Priority"><option value="MEDIUM">Medium</option><option value="HIGH">High</option><option value="LOW">Low</option></select>
+        <label class="visually-hidden" for="task-due">Due date</label>
+        <input id="task-due" type="date" aria-label="Due date">
+        <button id="create-task" class="primary" type="submit">Add task</button>
+      </form>
+
+      <div class="task-filters" aria-label="Task filters">
+        <label class="visually-hidden" for="task-search">Search task titles</label>
+        <input id="task-search" type="search" placeholder="Search titles…">
+        <label class="visually-hidden" for="status-filter">Filter by status</label>
+        <select id="status-filter"><option value="ALL">All statuses</option><option value="TODO">To do</option><option value="IN_PROGRESS">In progress</option><option value="DONE">Done</option></select>
+        <label class="visually-hidden" for="priority-filter">Filter by priority</label>
+        <select id="priority-filter"><option value="ALL">All priorities</option><option value="HIGH">High</option><option value="MEDIUM">Medium</option><option value="LOW">Low</option></select>
+        <button id="clear-filters" class="secondary" type="button">Clear filters</button>
+      </div>
+      <p id="task-state" class="task-state" role="status" aria-live="polite"></p>
+      <div id="rows" class="rows"></div>
+    </section>
+
+    <dialog id="edit-dialog" aria-labelledby="edit-heading">
+      <form id="edit-form" class="edit-form">
+        <h2 id="edit-heading">Edit task</h2>
+        <input id="edit-id" type="hidden">
+        <label>Title<input id="edit-title" maxlength="120" required></label>
+        <label>Description<textarea id="edit-description" maxlength="1000" rows="3"></textarea></label>
+        <div class="edit-grid">
+          <label>Status<select id="edit-status"><option value="TODO">To do</option><option value="IN_PROGRESS">In progress</option><option value="DONE">Done</option></select></label>
+          <label>Priority<select id="edit-priority"><option value="LOW">Low</option><option value="MEDIUM">Medium</option><option value="HIGH">High</option></select></label>
+          <label>Category<select id="edit-category" required></select></label>
+          <label>Due date<input id="edit-due" type="date"></label>
+        </div>
+        <div class="dialog-actions"><button id="save-edit" class="primary" type="submit">Save changes</button><button id="cancel-edit" class="secondary" type="button">Cancel</button></div>
+      </form>
+    </dialog>
+
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <footer><span>Browser → Supabase Auth → PostgREST → PostgreSQL RLS</span><a href="README.md">Demo setup and security notes</a></footer>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

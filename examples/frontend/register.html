@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account — TaskFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/auth.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="brand" href="/" aria-label="TaskFlow home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>taskflow</span></a>
+    <h1>Create your workspace</h1><p>Your tasks are private to your account. Start with a few starter projects and shape the workspace as you go.</p>
+    <form id="register-form">
+      <label class="form-field">Email<input id="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+      <label class="form-field">Password<input id="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" placeholder="At least 12 characters"></label>
+      <div id="register-error" class="form-error" role="alert" hidden></div>
+      <div id="register-success" class="auth-success" role="status" hidden></div>
+      <div class="dialog-actions"><a href="/">Already have an account? Sign in</a><button class="button button-primary" type="submit">Create account</button></div>
+    </form>
+  </main>
+  <script src="/register.js" defer></script>
+</body>
+</html>
