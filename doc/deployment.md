@@ -1,6 +1,6 @@
 # TaskFlow Supabase and Render deployment
 
-This document covers the steps that need a real Supabase project and Render account. The Supabase project and SQL setup are live, and the static demo is deployed. The Spring Boot service still has no verified public URL. The local Spring Boot profile uses H2 and does not require Supabase credentials.
+This document records the real Supabase, GitHub Pages and Render configuration. The Supabase SQL setup and static demo are live. Spring Boot is deployed to Render and its public health endpoint has returned `UP`; signed-in CRUD and two-user RLS checks are still pending. The local Spring Boot profile uses H2 and does not require Supabase credentials.
 
 ## Production layout
 
@@ -84,8 +84,8 @@ order by tablename, policyname;
 
 ## Current deployment status
 
-- Supabase project and SQL setup: complete. One account has signed in through the local demo. The local demo has one signed-in account; two-user RLS runtime verification is not complete because a second confirmed account has not been used. Add `https://73454tughan.github.io/taskflow/**` under Supabase Auth Redirect URLs and set the Site URL to `https://73454tughan.github.io/taskflow/` before production sign-up testing.
-- GitHub CLI: authenticated as `73454tughan`. This checkout began without Git history; the initial publication will not establish prior individual contributions. Public repository: `https://github.com/73454tughan/taskflow`. The Pages site is deployed at `https://73454tughan.github.io/taskflow/` and returned HTTP 200.
-- Render: not authenticated or deployed.
-- GitHub Pages: live at `https://73454tughan.github.io/taskflow/` (HTTP 200). Spring Boot: no verified public URL yet; record the real URL and health check after deployment.
+- Supabase project `vdjptevyhfriupqxfese` and both SQL scripts are applied. Catalog inspection confirmed the direct-demo tables, RLS policies and grants. One browser account signed in. The redirect allow-list showed the local and GitHub Pages paths; the Site URL value was not confirmed. Two-user RLS runtime verification remains pending.
+- Public repository: `https://github.com/73454tughan/taskflow`. GitHub Pages is live at `https://73454tughan.github.io/taskflow/` and returned HTTP 200 on 2026-12-07.
+- Render CLI is authenticated in the account workspace. Spring Boot is live at `https://taskflow-demo-okrv.onrender.com/`. Deployment of commit `8d556b9` completed on 2026-12-07; the app page returned HTTP 200 and `/actuator/health` returned HTTP 200 with `status: UP`. The API no longer sends the browser Basic-auth challenge, and the hard-coded name greeting was removed.
+- Still pending: create/sign in to a Spring TaskFlow account and verify create/read/update/delete through the live UI/API. This account is separate from Supabase Auth. Two-user Supabase RLS isolation and real cloud demonstration recording also remain pending.
 - Video upload and course portal submission remain account-holder actions; this workspace contains no upload or submission receipt.

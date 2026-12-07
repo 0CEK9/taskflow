@@ -23,7 +23,7 @@ Both students are listed as project authors. This workspace began without Git hi
 
 | Path | Request route | Security boundary | Current evidence |
 |---|---|---|---|
-| Spring Boot | Browser → Java REST API → repository → H2 locally or PostgreSQL when configured | Spring authentication, validation and owner-scoped repository queries | Local UI capture and API tests; cloud deployment pending |
+| Spring Boot | Browser → Java REST API → repository → H2 locally or PostgreSQL when configured | Spring authentication, validation and owner-scoped repository queries | Live Render deployment; health is UP. Signed-in CRUD smoke test is pending. |
 | Supabase direct | Browser → Supabase Auth/PostgREST → PostgreSQL | Auth JWT plus RLS on direct-demo tables | Live schema and policies applied; public demo deployed at https://73454tughan.github.io/taskflow/; Auth redirect and two-user verification pending |
 
 The paths deliberately use different tables. Spring owns app_users, categories and tasks. The direct browser demo uses direct_categories and direct_tasks. The browser receives only a Supabase publishable key; database credentials and secret/service-role keys remain server-side.
@@ -74,7 +74,7 @@ Run that command from examples/supabase-demo. The script writes .run/supabase-rl
 
 The PostgreSQL application schema is examples/database/schema.sql. RLS and the separate direct-demo tables are in examples/database/supabase-rls.sql. Both scripts have been applied to the live project `vdjptevyhfriupqxfese`; catalog checks confirmed the direct tables, RLS policies and grants. Those catalog checks do not replace the pending two-user runtime test. Read-only and owner-scoped example queries are in examples/database/queries.sql. The API contract is documented in doc/api-documentation.md.
 
-For production, configure the Render service from render.yaml with SPRING_PROFILES_ACTIVE=prod and the datasource URL, username and password stored as provider secrets. The public repository is https://github.com/73454tughan/taskflow. The direct Supabase demo is deployed at https://73454tughan.github.io/taskflow/ and returned HTTP 200 on 2026-12-07. Its production Auth redirect setting and two-user RLS verification remain pending. The Spring Boot service is not deployed; no Spring URL is verified. See doc/deployment.md for exact steps.
+The public repository is https://github.com/73454tughan/taskflow. The direct Supabase demo is deployed at https://73454tughan.github.io/taskflow/ and returned HTTP 200 on 2026-12-07. The Spring Boot service is deployed at https://taskflow-demo-okrv.onrender.com/; its page and `/actuator/health` returned HTTP 200, with health `UP`, on 2026-12-07. The current service includes the browser sign-in prompt fix from commit `8d556b9`. A signed-in Spring account and CRUD smoke test remain pending. The Supabase redirect list was configured, but the Site URL value and two-user RLS verification are not confirmed. See doc/deployment.md for details.
 
 ## Presentation, narration and video
 

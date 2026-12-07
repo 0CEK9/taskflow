@@ -22,12 +22,14 @@ The official repository guide asks each student to submit an individual reposito
 
 - [ ] Obtain instructor confirmation of the proposed combined A07 scope and expected practical-recording evidence.
 - [ ] If continuous manual screen recording is required, record and review the real application, API/test, RLS and deployment steps. Existing demo chapters total about 35.35 minutes, but most are narrated walkthroughs from captured evidence; only a short local UI segment is real Playwright footage.
-- [ ] Create/configure a disposable Supabase project and apply schema.sql followed by supabase-rls.sql.
+- [x] Create the Supabase project and apply schema.sql followed by supabase-rls.sql; catalog inspection confirmed the tables, RLS policies and grants.
 - [ ] Create two test users, run examples/supabase-demo/verify_rls.py locally and preserve its actual JSON report and screen evidence.
-- [ ] Publish the direct demo through GitHub Pages and capture the actual Actions-provided URL.
-- [ ] Publish a complete repository copy from student 73454's GitHub account and add an accurate individual contribution statement.
+- [x] Publish the direct demo through GitHub Pages: https://73454tughan.github.io/taskflow/ (HTTP 200 observed 2026-12-07).
+- [x] Publish the project repository from student 73454's GitHub account: https://github.com/73454tughan/taskflow.
+- [ ] Add and review an accurate individual contribution statement in the published repository before submission.
 - [ ] Publish a complete repository copy from student 70407's GitHub account and add an accurate individual contribution statement.
-- [ ] Connect the agreed host, deploy Spring with real PostgreSQL secrets, and verify actual HTTPS health and CRUD responses. Add only URLs and results that were observed.
+- [x] Deploy Spring Boot to Render with provider-stored PostgreSQL secrets: https://taskflow-demo-okrv.onrender.com/; `/actuator/health` returned HTTP 200 with `status: UP` on 2026-12-07.
+- [ ] Register/sign in to the live Spring app and verify task create/read/update/delete over HTTPS. This Spring account is separate from Supabase Auth.
 - [ ] Review the final video for audio, readable frames, accidental credentials and truthful outcomes; upload as unlisted and verify playback.
 - [ ] Publish/share the editable PPTX at the instructor-approved location and record the real share URL.
 - [ ] Submit each student's own repository URL, shared YouTube URL and shared PPTX URL in Platon from that student's account.
