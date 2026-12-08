@@ -285,6 +285,7 @@ $('#sign-out').addEventListener('click', event => withBusy(event.currentTarget, 
 if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
   $('#project-url').value = SUPABASE_URL;
   $('#publishable-key').value = SUPABASE_PUBLISHABLE_KEY;
+  $('#auth-panel .setup-title > span').textContent = '01';
   $('#setup-panel').hidden = true;
   $('#connect').click();
 }
