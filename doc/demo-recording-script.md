@@ -1,10 +1,10 @@
 # TaskFlow demonstration recording script
 
-This plan defines the three demo slots in `doc/video-assembly.json`: about 15 minutes for the local application, 10 minutes for the REST API/database/tests, and 10 minutes for Supabase RLS and deployment. The final edit inserts them after slides 32, 38 and 45. The current video uses Playwright-captured local screens, local test/API evidence and Kokoro narration. Supabase is configured and the Spring service is live; two-user RLS verification and a real cloud screen recording remain outstanding.
+This plan defines the three demo slots in `doc/video-assembly.json`: about 15 minutes for the local application, 10 minutes for the REST API/database/tests, and 10 minutes for Supabase RLS and deployment. They are inserted after slides 32, 38 and 45. The final cloud slot now includes real Playwright recordings from the deployed GitHub Pages/Supabase and Spring Boot services, plus a live RLS report. The verification used two disposable Supabase accounts and cleaned up both accounts and all test rows afterward.
 
 ## Current assembled video
 
-The current local MP4 is `.run/final/taskflow-presentation.mp4` and measures 128.01 minutes. Its three demo slots total about 35.35 minutes. The UI slot opens with the real 20.84-second Playwright browser capture; the remaining demo time is narrated, timed walkthrough footage built from captured screens and actual local API/test evidence. The Supabase/deployment slot is a preparation walkthrough, not a live RLS verification or deployed-service recording. If the assessment requires continuous manual recordings or live cloud proof, record replacements using the instructions below and rebuild the MP4.
+The current MP4 is `.run/final/taskflow-presentation.mp4` and measures 128.01 minutes (7,680.61 seconds), verified with FFprobe. Its three demonstration slots total about 35.35 minutes. The 10-minute cloud slot contains 207.2 seconds of live browser footage: 141.6 seconds of direct Supabase CRUD/RLS and 65.6 seconds of Spring Boot CRUD/persistence. Live Supabase RLS passed 17 of 17 checks, and both production browser runs verified create, update, reload persistence and cleanup. The rebuilt video reused unaffected presentation and demonstration content; only the cloud chapter was refreshed. Evidence and reports are under `.run/live-cloud-evidence/` and `.run/supabase-rls-verification.json` (local, ignored artifacts).
 
 ## Recording setup
 
@@ -28,7 +28,7 @@ For a reproducible local browser pass, start the backend as described for Clip 1
 python tools/record-taskflow-ui.py
 ```
 
-Playwright signs in with the synthetic local demo account, creates a temporary task, exercises search and priority filtering, updates and completes it, demonstrates deletion, and removes its temporary rows. It writes the 1920×1080 browser video, actual HTTP-response report and reusable screenshots under `.run/playwright-recordings/` and `.run/demo-frames/`. The live browser recording is 20.84 seconds; it is inserted at the opening of the UI walkthrough. Kokoro generates the longer local demo narration from [demo-narration.json](demo-narration.json), and FFmpeg creates the three 15/10/10-minute slots from the captured screens and narration. The API/test clip shows actual local responses and the Maven test report. The Supabase/deployment clip is a source and configuration walkthrough labelled not applied/not deployed. It is not a live RLS test or deployment recording. The matching short-preview script remains in [playwright-preview-narration.md](playwright-preview-narration.md).
+Playwright signs in with the synthetic local demo account, creates a temporary task, exercises search and priority filtering, updates and completes it, demonstrates deletion, and removes its temporary rows. It writes the 1920×1080 browser video, actual HTTP-response report and reusable screenshots under `.run/playwright-recordings/` and `.run/demo-frames/`. The live browser recording is 20.84 seconds and opens the UI walkthrough. Kokoro generates the local demo narration from [demo-narration.json](demo-narration.json), and FFmpeg builds the three demonstration slots. The API/test clip shows local responses and the Maven test report. The cloud clip now shows the deployed direct Supabase and Spring Boot paths and verified live RLS results. The matching short-preview script remains in [playwright-preview-narration.md](playwright-preview-narration.md).
 
 ## Clip 1 — TaskFlow UI, CRUD and filters (15 minutes)
 
@@ -160,7 +160,7 @@ Show the Maven/Surefire summary after the command exits. Explain which assertion
 
 ## Clip 3 — Supabase RLS and deployment (10 minutes)
 
-This section requires a real Supabase project and hosting account. Use a disposable project and two synthetic test users. A publishable key may be used in the browser; never expose the database password, secret API key or `service_role` key. Supabase SQL Editor runs with an elevated database role, so it is useful for inspecting policies but does not prove what an authenticated browser user can see. Verify isolation from two signed-in user sessions in the actual direct demo.
+This section documents the completed live demonstration and provides repeatable recording checkpoints. It was verified against the deployed Supabase project and Spring service using two disposable Supabase accounts and browser/API sessions. The public GitHub Pages frontend loads the project URL and publishable key from its deployed `config.js`, so a user does not need to configure a project manually. A publishable key may be used in the browser; never expose the database password, secret API key or `service_role` key. Supabase SQL Editor runs with an elevated database role, so it is useful for inspecting policies but does not prove what an authenticated browser user can see.
 
 ### Recording checkpoints
 
@@ -186,22 +186,22 @@ where table_schema = 'public'
 order by table_name, grantee, privilege_type;
 ```
 
-**3:00–5:00 — User A.** In PowerShell from the repository root, start the static site:
+**3:00–5:00 — User A.** Open the deployed direct demo at `https://73454tughan.github.io/taskflow/`. Its public project configuration loads automatically. Sign in with a confirmed account, create a synthetic task, then reload and sign in again to confirm persistence. New sign-ups require email confirmation; SMTP is not configured for this project, so use an existing confirmed account unless email delivery is configured.
 
 ```powershell
 Set-Location examples/supabase-demo
 python -m http.server 5500
 ```
 
-Open `http://localhost:5500`, enter the real project URL and publishable key, register/sign in as user A, create a category and synthetic task, and show it in the list. Keep secret and `service_role` credentials off-screen.
+For a local rerun only, open `http://localhost:5500`. The same checked-in public config loads automatically. Sign in as user A, create a category and synthetic task, and show it in the list. Keep secret and `service_role` credentials off-screen.
 
 **5:00–7:00 — User B.** Use a separate private browser profile or clean session. Sign in as user B. Show that B cannot see A's task; create a different task, switch back to A and verify B's task is also hidden. Explain that `owner_id = auth.uid()` scopes both tables. Report only what the live project displays.
 
-**7:00–8:00 — Cross-owner check.** The current direct demo UI supports create, read, status update and delete but does not expose an owner-ID edit. Do not imply that it tested a forged owner update. Show the policies' `WITH CHECK` expressions and state that this is policy inspection. The two-user read-isolation check is the live RLS demonstration.
+**7:00–8:00 — Cross-owner check.** The browser UI does not expose an owner-ID edit. The live automated RLS run separately used the authenticated REST API to verify that a forged cross-owner insert is rejected, user B cannot update or delete user A's task, and user A's row remains unchanged. These checks are included in the saved 17/17 live report; do not present SQL Editor output by itself as proof of user isolation.
 
 **8:00–9:30 — Deployment configuration.** Show `render.yaml` and the environment-variable names in the Render dashboard with all values hidden. Explain that the production Spring app uses Supabase PostgreSQL with `SPRING_PROFILES_ACTIVE=prod` and validates a schema applied beforehand. Show a public HTTPS health endpoint only after a real deployment exists.
 
-**9:30–10:00 — Actual outcome.** Show `https://taskflow-demo-okrv.onrender.com/` and its real `/actuator/health` response with `status: UP`. Show the signed-in create/update/delete flow from the recording. The account owner confirmed that the task update persisted after signing in again; no screen recording has been captured yet. State that two-user Supabase RLS verification remains pending. Never show passwords or secret environment values.
+**9:30–10:00 — Actual outcome.** Show `https://taskflow-demo-okrv.onrender.com/` and `https://taskflow-demo-okrv.onrender.com/actuator/health`, which returned HTTP 200 with `status: UP` during capture. The production browser recording shows a temporary account creating, updating, reloading and deleting a task; the synthetic account was deleted after verification. The deployed direct Supabase recording shows two-user isolation and persistence. The 17/17 report is `.run/supabase-rls-verification.json`. Never show passwords or secret environment values.
 
 ### RLS enabled-state query
 

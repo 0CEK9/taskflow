@@ -23,6 +23,7 @@ def get_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--ffmpeg", help="FFmpeg executable; defaults to PATH or WinGet installation")
     parser.add_argument("--ffprobe", help="FFprobe executable; defaults to PATH or WinGet installation")
+    parser.add_argument("--clip-id", help="Build only one configured demo clip")
     return parser.parse_args()
 
 
@@ -59,6 +60,21 @@ def duration(ffprobe: str, path: Path) -> float:
     return float(media_info(ffprobe, path)["format"]["duration"])
 
 
+def cloud_verification_passed() -> bool:
+    report_path = ROOT / ".run" / "supabase-rls-verification.json"
+    if not report_path.is_file():
+        return False
+    try:
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    return bool(
+        report.get("passed")
+        and report.get("temporary_accounts_deleted")
+        and report.get("live_browser_crud_and_rls_capture_passed")
+    )
+
+
 def ffconcat_quote(path: Path) -> str:
     return str(path.resolve()).replace("\\", "/").replace("'", "'\\''")
 
@@ -74,6 +90,73 @@ def encode_scene(
     tempo: float,
     target_seconds: float,
 ) -> dict[str, Any]:
+    live_video_value = scene.get("live_video")
+    if live_video_value:
+        live_video = (root / live_video_value).resolve()
+        if not live_video.is_file():
+            raise RuntimeError(f"Scene {scene['id']} is missing its live recording: {live_video}")
+        command = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(live_video), "-i", str(audio_path)]
+        command.extend(
+            [
+                "-filter_complex",
+                f"[0:v]scale=1920:1080:force_original_aspect_ratio=decrease,"
+                f"pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p,"
+                f"tpad=stop_mode=clone:stop_duration={target_seconds:.6f},"
+                f"trim=duration={target_seconds:.6f},setpts=PTS-STARTPTS[vout];"
+                f"[1:a]atempo={tempo:.8f},aresample=48000:async=1:first_pts=0,apad[aout]",
+                "-map",
+                "[vout]",
+                "-map",
+                "[aout]",
+                "-t",
+                f"{target_seconds:.6f}",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "veryfast",
+                "-crf",
+                "24",
+                "-profile:v",
+                "high",
+                "-level:v",
+                "4.1",
+                "-g",
+                "60",
+                "-keyint_min",
+                "60",
+                "-sc_threshold",
+                "0",
+                "-pix_fmt",
+                "yuv420p",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "192k",
+                "-ar",
+                "48000",
+                "-ac",
+                "2",
+                "-video_track_timescale",
+                "90000",
+                "-movflags",
+                "+faststart",
+                str(output_path),
+            ]
+        )
+        run(command)
+        actual = duration(ffprobe, output_path)
+        return {
+            "scene": scene["id"],
+            "title": scene["title"],
+            "live_video": str(live_video),
+            "source_video_seconds": round(duration(ffprobe, live_video), 3),
+            "source_audio_seconds": round(duration(ffprobe, audio_path), 3),
+            "tempo": round(tempo, 6),
+            "target_seconds": round(target_seconds, 3),
+            "encoded_seconds": round(actual, 3),
+            "file": str(output_path),
+        }
+
     frames = [((root / frame).resolve()) for frame in scene["frames"]]
     missing = [str(frame) for frame in frames if not frame.is_file()]
     if missing:
@@ -174,9 +257,12 @@ def main() -> None:
         raise RuntimeError(f"Narration manifest is missing: {audio_manifest_path}")
     audio_manifest = json.loads(audio_manifest_path.read_text(encoding="utf-8-sig"))
     audio_by_scene = {(item["clip"], item["scene"]): item for item in audio_manifest}
+    clips = [clip for clip in config["clips"] if not args.clip_id or str(clip["id"]) == args.clip_id]
+    if args.clip_id and not clips:
+        raise RuntimeError(f"Configured demo clip not found: {args.clip_id}")
     report: list[dict[str, Any]] = []
 
-    for clip in config["clips"]:
+    for clip in clips:
         clip_id = str(clip["id"])
         expected = float(clip["target_seconds"])
         source_rows = []
@@ -248,7 +334,7 @@ def main() -> None:
             ]
         )
         screen_seconds = duration(ffprobe, scene_output)
-        live_seconds = 0.0
+        live_seconds = sum(float(scene.get("source_video_seconds", 0.0)) for scene in scene_reports)
         if clip_id == "01-taskflow-ui-crud" and live_preview.is_file():
             live_seconds = duration(ffprobe, live_preview)
             live_list = work_dir / "with-live-preview.ffconcat"
@@ -300,7 +386,7 @@ def main() -> None:
                 "voice": clip["voice"],
                 "scenes": scene_reports,
                 "file": str(destination),
-                "cloud_verification_performed": False if clip_id.startswith("03-") else None,
+                "cloud_verification_performed": cloud_verification_passed() if clip_id == "03-supabase-rls-deployment" else None,
             }
         )
         print(
@@ -310,6 +396,11 @@ def main() -> None:
         )
 
     report_path = output_dir / "demo-clips-report.json"
+    if args.clip_id and report_path.is_file():
+        previous = json.loads(report_path.read_text(encoding="utf-8-sig"))
+        report = [item for item in previous if item.get("clip") != args.clip_id] + report
+        order = {str(clip["id"]): index for index, clip in enumerate(config["clips"])}
+        report.sort(key=lambda item: order.get(str(item.get("clip")), len(order)))
     report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Demo clip report: {report_path}")
 

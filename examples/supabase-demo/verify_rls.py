@@ -105,6 +105,16 @@ def rows(client: SupabaseRest, table: str, row_id: str) -> list[dict[str, object
     return result
 
 
+def category_rows(client: SupabaseRest, row_id: str) -> list[dict[str, object]]:
+    result = client.request(
+        "direct_categories",
+        params={"select": "id,owner_id,name", "id": f"eq.{row_id}"},
+    )
+    if not isinstance(result, list):
+        raise RuntimeError("Expected a row array from direct_categories.")
+    return result
+
+
 def main() -> int:
     base_url = required_env("SUPABASE_URL").rstrip("/")
     key = required_env("SUPABASE_PUBLISHABLE_KEY")
@@ -157,6 +167,14 @@ def main() -> int:
             if not isinstance(created_task, list) or not created_task:
                 raise RuntimeError(f"User {label} could not create a temporary task.")
             task_ids[label] = str(created_task[0]["id"])
+
+        for label in ("A", "B"):
+            own_category = category_rows(clients[label], category_ids[label])
+            own_category_ok = len(own_category) == 1 and own_category[0].get("owner_id") == sessions[label]["user_id"]
+            overall_ok &= check(results, f"User {label} can read their own category", own_category_ok)
+            other = "B" if label == "A" else "A"
+            other_category = category_rows(clients[label], category_ids[other])
+            overall_ok &= check(results, f"User {label} cannot read user {other}'s category", not other_category)
 
         for label in ("A", "B"):
             own_rows = rows(clients[label], "direct_tasks", task_ids[label])
