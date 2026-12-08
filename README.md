@@ -18,6 +18,12 @@ Based on the team's stated division of work, Cihan contributed the TaskFlow appl
 
 Instructor confirmation of the combined scope is still needed. The individual practical assessment and the separate Cross-Application REST API Integration assignment are additional course requirements; this project alone does not establish a final course grade.
 
+## Submission links
+
+- **GitHub repository:** https://github.com/0CEK9/taskflow
+- **YouTube recording (unlisted):** https://www.youtube.com/watch?v=CNI4OjsNAoI
+- **Editable PowerPoint:** https://github.com/0CEK9/taskflow/blob/main/presentation.pptx
+
 ## Learning objectives
 
 1. Trace an HTTP request through a browser, API, service, repository and relational database.
@@ -82,7 +88,7 @@ Run that command from examples/supabase-demo to repeat the API checks. The live 
 
 The PostgreSQL application schema is examples/database/schema.sql. RLS and the separate direct-demo tables are in examples/database/supabase-rls.sql. Both scripts have been applied to the live project `vdjptevyhfriupqxfese`; catalog checks confirmed the direct tables, policies and grants, and the live two-user runtime check passed. Read-only and owner-scoped example queries are in examples/database/queries.sql. The API contract is documented in doc/api-documentation.md.
 
-The public repository is https://github.com/73454tughan/taskflow. The direct Supabase demo is deployed at https://73454tughan.github.io/taskflow/ and returned HTTP 200 on 2026-12-08. Its public project configuration is loaded automatically. The Spring Boot service is deployed at https://taskflow-demo-okrv.onrender.com/; `/actuator/health` returned HTTP 200 with health `UP` on 2026-12-08. Live browser runs verified CRUD and persistence in both architectures. Supabase two-user RLS checks passed 17/17. See doc/deployment.md for details.
+The primary project repository is https://github.com/73454tughan/taskflow. This published Cihan copy is https://github.com/0CEK9/taskflow. The direct Supabase demo is deployed at https://73454tughan.github.io/taskflow/ and returned HTTP 200 on 2026-12-08. Its public project configuration is loaded automatically. The Spring Boot service is deployed at https://taskflow-demo-okrv.onrender.com/; `/actuator/health` returned HTTP 200 with health `UP` on 2026-12-08. Live browser runs verified CRUD and persistence in both architectures. Supabase two-user RLS checks passed 17/17. See doc/deployment.md for details.
 
 ## Presentation, narration and video
 
