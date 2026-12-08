@@ -1,6 +1,6 @@
 # YouTube upload description and chapters
 
-The earlier upload at https://www.youtube.com/watch?v=9mxh8zu5NK0 has been superseded. Four stale narration passages were corrected and the final MP4 was rebuilt. Upload the current `.run/final/taskflow-presentation.mp4` with the title below, set visibility to Unlisted, and replace the old URL with the new one after checking playback.
+The corrected upload is https://www.youtube.com/watch?v=CNI4OjsNAoI. YouTube metadata confirms the title below, Unlisted visibility and a duration of 7,615 seconds, matching the corrected local MP4. Spot-check playback before submitting.
 
 ## Suggested title
 
@@ -23,7 +23,7 @@ Individual contribution statements should be added by each student based on actu
 Repository: https://github.com/73454tughan/taskflow
 Direct Supabase demo: https://73454tughan.github.io/taskflow/
 Spring Boot application: https://taskflow-demo-okrv.onrender.com/
-Final YouTube URL: add after uploading the corrected MP4. Do not submit the superseded upload URL above.
+Final YouTube URL: https://www.youtube.com/watch?v=CNI4OjsNAoI
 
 The editable PowerPoint and source files are in the repository. Add the instructor-approved PowerPoint sharing URL separately when submitting.
 

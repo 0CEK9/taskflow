@@ -1,6 +1,6 @@
 # Submission checklist
 
-The official repository guide asks each student to submit an individual repository URL, the shared unlisted YouTube presentation URL and the shared PowerPoint URL. The supplied YouTube upload at https://www.youtube.com/watch?v=9mxh8zu5NK0 is superseded because four stale narration passages have since been corrected. Upload the current MP4 and use its new URL; confirm Unlisted visibility and playback. The PowerPoint is publicly available at https://github.com/73454tughan/taskflow/blob/main/presentation.pptx; confirm this is an acceptable share URL for the instructor.
+The official repository guide asks each student to submit an individual repository URL, the shared unlisted YouTube presentation URL and the shared PowerPoint URL. The corrected video is https://www.youtube.com/watch?v=CNI4OjsNAoI; YouTube reports the expected title, Unlisted visibility and 7,615-second duration. Spot-check playback before submitting. The PowerPoint is publicly available at https://github.com/73454tughan/taskflow/blob/main/presentation.pptx; confirm this is an acceptable share URL for the instructor.
 
 ## Local deliverables
 
@@ -30,7 +30,8 @@ The official repository guide asks each student to submit an individual reposito
 - [ ] Publish a complete repository copy from student 70407's GitHub account and add an accurate individual contribution statement.
 - [x] Deploy Spring Boot to Render with provider-stored PostgreSQL secrets: https://taskflow-demo-okrv.onrender.com/; `/actuator/health` returned HTTP 200 with `status: UP` on 2026-12-08.
 - [x] Account owner confirmed live Spring sign-in and task create/read/update/delete on 2026-12-08; status persisted after signing in again and the temporary task was deleted. This Spring account is separate from Supabase Auth.
-- [ ] Upload the corrected MP4 as Unlisted, check playback/audio/frames, and use the new URL. The earlier URL https://www.youtube.com/watch?v=9mxh8zu5NK0 is superseded.
+- [x] Upload the corrected MP4 as Unlisted; YouTube title and 7,615-second duration match the final local file: https://www.youtube.com/watch?v=CNI4OjsNAoI.
+- [ ] Spot-check playback, audio and frames before submitting.
 - [x] Public PowerPoint URL is available in the GitHub repository: https://github.com/73454tughan/taskflow/blob/main/presentation.pptx.
 - [ ] Confirm the instructor accepts the GitHub PowerPoint link if a separate Drive/Slides link is expected.
 - [ ] Submit each student's own repository URL, shared YouTube URL and shared PPTX URL in Platon from that student's account.

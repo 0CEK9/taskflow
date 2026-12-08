@@ -86,7 +86,7 @@ The local Kokoro workflow uses two English voices, af_heart and am_michael, and 
 
 Current local output: .run/final/taskflow-presentation.mp4 — 7,614.23 seconds, or 126.90 minutes, with H.264 video at 1920×1080 and AAC audio. This satisfies the assignment duration threshold and the project's 125–130 minute target. Its 35.35-minute demo portion combines narrated walkthroughs and captured evidence with real Playwright recordings. The cloud chapter includes 207 seconds of live Supabase and Spring browser footage. Four stale narration passages were corrected without changing slide design; only their audio segments were regenerated. See doc/compliance-audit.md and doc/submission-checklist.md for evidence boundaries.
 
-The current YouTube chapter outline and upload description are in doc/youtube-description.md. The previously supplied YouTube upload has been superseded by corrected slide narration; upload the current local MP4 and use its new URL for submission.
+The current YouTube chapter outline and upload description are in doc/youtube-description.md. The corrected upload is https://www.youtube.com/watch?v=CNI4OjsNAoI; YouTube reports it as Unlisted with a 7,615-second duration, matching the local 126.90-minute file. Spot-check playback before submitting.
 
 ## Repository map
 

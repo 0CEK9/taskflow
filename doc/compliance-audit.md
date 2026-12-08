@@ -18,7 +18,7 @@ Official sources: [student assessment requirements](https://github.com/jakubsite
 | Include practical demonstrations of UI, API, SQL, tests, RLS and deployment | Three demo slots totalling about 35.35 minutes, detailed recording script, captured local evidence, live Supabase/Spring Playwright recordings | The cloud chapter contains 207.2 seconds of live browser footage. Other demo time is narrated walkthrough footage from captured screens and test evidence; continuous manual recording of all 35 minutes remains pending if required. |
 | Deploy architecture A and B and show real outcomes | GitHub Pages, Render, Supabase SQL, production profile, health and live browser evidence | Pages and its default project config return HTTP 200. Spring health returns HTTP 200 with `UP`; live Spring CRUD/persistence passed. Live Supabase two-user RLS passed 17/17. The current video includes the refreshed live cloud chapter. |
 | Include README, source, reproducible instructions and real evidence | Root README, backend/frontend/SQL, deployment and recording docs, local reports, sanitized screenshots and live recordings | Source and evidence are present. Remaining publication tasks: Cihan's repository copy, both individual contribution statements, confirming YouTube visibility/playback and confirming the PPTX link format is accepted. |
-| Submit individually | Checklist and submission slots are in doc/submission-checklist.md | A new YouTube URL is needed after uploading the corrected MP4. The public PPTX is `https://github.com/73454tughan/taskflow/blob/main/presentation.pptx`. Each student must submit these plus their own repository URL from their own Platon account. |
+| Submit individually | Checklist and submission slots are in doc/submission-checklist.md | The shared Unlisted YouTube URL is `https://www.youtube.com/watch?v=CNI4OjsNAoI`; the public PPTX is `https://github.com/73454tughan/taskflow/blob/main/presentation.pptx`. Each student must submit these plus their own repository URL from their own Platon account. |
 | Individual practical assessment without AI | Study guide with architecture, API, SQL, RLS and practice exercises | Preparation material is provided. Each student must demonstrate their own understanding without AI during the assessment. |
 | Separate course assignment for higher lecture grades | Official assessment requirements | The official requirements make the separate Cross-Application REST API Integration assignment mandatory for final lecture grades 4.0?5.0, with each student independently deploying another application. The individual practical assessment without AI is required for grades above 3.5. This project does not replace those requirements or guarantee a grade of 5. |
 
@@ -30,12 +30,12 @@ Official sources: [student assessment requirements](https://github.com/jakubsite
 - Live browser checks verified create, update, reload persistence and delete in the deployed direct Supabase and Spring Boot applications. Temporary test accounts and data were removed.
 - Spring health endpoint returned HTTP 200 with UP.
 - Video: FFprobe reports 7,614.23 seconds (126.90 minutes), 1920x1080 H.264 video and AAC audio. The cloud chapter and four stale speaker-note segments were refreshed; the final video remains within the 125-130-minute target.
-- The prior YouTube URL resolves, but it points to the earlier narration and must be replaced with a fresh upload. Public metadata cannot confirm Unlisted visibility or full playback.
+- The corrected YouTube URL resolves, reports Unlisted, has the expected title and a 7,615-second duration matching the local file. Metadata does not confirm full playback.
 - Direct Supabase sign-in works for confirmed users. New registrations require email confirmation; SMTP is not configured.
 
 ## Account-holder actions
 
-1. Upload the corrected local MP4, set visibility to Unlisted, and check playback/audio. Replace the old YouTube URL with the new one.
+1. Spot-check playback/audio for the corrected Unlisted YouTube upload.
 2. Confirm the instructor accepts the public GitHub PowerPoint link, or create a Drive/Slides link if specifically required.
 3. Add accurate contribution statements and publish a complete repository copy from Cihan's account.
 4. Each student submits their own repository URL plus the shared video and PowerPoint links from their own Platon account.
