@@ -29,7 +29,7 @@ The official repository guide asks each student to submit an individual reposito
 - [ ] Add and review an accurate individual contribution statement in the published repository before submission.
 - [ ] Publish a complete repository copy from student 70407's GitHub account and add an accurate individual contribution statement.
 - [x] Deploy Spring Boot to Render with provider-stored PostgreSQL secrets: https://taskflow-demo-okrv.onrender.com/; `/actuator/health` returned HTTP 200 with `status: UP` on 2026-12-07.
-- [ ] Register/sign in to the live Spring app and verify task create/read/update/delete over HTTPS. This Spring account is separate from Supabase Auth.
+- [x] Account owner confirmed live Spring sign-in and task create/read/update/delete on 2026-12-08; status persisted after signing in again and the temporary task was deleted. This Spring account is separate from Supabase Auth.
 - [ ] Review the final video for audio, readable frames, accidental credentials and truthful outcomes; upload as unlisted and verify playback.
 - [ ] Publish/share the editable PPTX at the instructor-approved location and record the real share URL.
 - [ ] Submit each student's own repository URL, shared YouTube URL and shared PPTX URL in Platon from that student's account.
