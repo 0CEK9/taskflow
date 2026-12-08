@@ -8,7 +8,15 @@ TaskFlow compares a custom Java REST backend with a browser client that calls Su
 - Cihan Karayigit — student 70407 — allocated topic B08, Java application frameworks.
 - Combined topic: A07, comparing architecture A (HTML/JavaScript with Supabase) and architecture B (Java REST API with SQL).
 
-Both students are listed as project authors. This workspace began without Git history, so it cannot establish prior individual contributions. Each student should add an accurate contribution statement to their own published copy. Instructor confirmation of the combined scope is still needed. The individual practical assessment and the separate Cross-Application REST API Integration assignment are additional course requirements; this project alone does not establish a final course grade.
+Both students are listed as project authors. This workspace began without Git history, so commit history cannot independently verify the division of work. The contribution statement below records the team's stated allocation.
+
+### Contribution statement — Cihan Karayigit (student 70407)
+
+Based on the team's stated division of work, Cihan contributed the TaskFlow application: the Java/Spring Boot REST path and the browser-to-Supabase path, including sign-in and authentication, task CRUD, PostgreSQL schema and RLS integration, and application/deployment integration.
+
+### Assessment scope
+
+Instructor confirmation of the combined scope is still needed. The individual practical assessment and the separate Cross-Application REST API Integration assignment are additional course requirements; this project alone does not establish a final course grade.
 
 ## Learning objectives
 
