@@ -31,7 +31,9 @@ public class TaskService {
 
     @Transactional(readOnly = true)
     public List<TaskResponse> list(String email, TaskStatus status, TaskPriority priority, Long categoryId, LocalDate dueBefore, String query) {
-        String normalized = query == null || query.isBlank() ? null : query.trim();
+        // Keep the search parameter typed as text for PostgreSQL. A null value in
+        // the optional LIKE expression can be bound as bytea by the JDBC driver.
+        String normalized = query == null || query.isBlank() ? "" : query.trim();
         return tasks.search(email, status, priority, categoryId, dueBefore, normalized).stream().map(TaskResponse::from).toList();
     }
 
