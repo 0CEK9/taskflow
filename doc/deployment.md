@@ -1,6 +1,6 @@
 # TaskFlow Supabase and Render deployment
 
-This document records the real Supabase, GitHub Pages and Render configuration. The Supabase SQL setup and static demo are live. Spring Boot is deployed to Render and its public health endpoint has returned `UP`; signed-in CRUD and two-user RLS checks are still pending. The local Spring Boot profile uses H2 and does not require Supabase credentials.
+This document records the real Supabase, GitHub Pages and Render configuration. Both application paths are live. The Spring health endpoint returns `UP`; live browser CRUD and persistence checks passed in both architectures. Live two-user Supabase RLS verification passed 17/17 checks. The local Spring Boot profile uses H2 and does not require Supabase credentials.
 
 ## Production layout
 
@@ -14,7 +14,7 @@ This document records the real Supabase, GitHub Pages and Render configuration. 
 2. In **Project Settings → Database**, obtain the database connection details. Prefer the direct connection when the hosting network supports it; otherwise use the session pooler details shown by Supabase. Copy the full connection host and user from the dashboard because pooler usernames can include the project reference.
 3. Keep the database password in the hosting provider's secret store. Do not save it in this repository or record it on screen.
 4. `examples/database/schema.sql` and `examples/database/supabase-rls.sql` have both been applied to the live database through the authenticated Supabase CLI.
-5. Catalog checks confirmed the direct tables have RLS enabled, the eight owner policies exist, and grants separate the direct-demo tables from Spring's tables. These are configuration checks, not a runtime test of two different users; that check remains pending.
+5. Catalog checks confirmed the direct tables have RLS enabled, the owner policies exist, and grants separate the direct-demo tables from Spring's tables. A separate live two-user test passed 17/17 runtime checks; sanitized results are in `.run/supabase-rls-verification.json`.
 
 No paid plan is needed for this course demonstration. Supabase's Free projects can pause after a week of low database activity, so open the project and exercise both applications shortly before the presentation. Do not upgrade or enable paid add-ons without the account holder's approval.
 
@@ -23,7 +23,7 @@ The first script creates an empty production application schema. It does not cre
 ## 2. Configure and publish the direct Supabase demo
 
 1. In **Project Settings → API**, copy the project URL and the publishable key. These are client configuration values; do not use the legacy secret key or `service_role` key.
-2. Before public deployment, publish only the static source. The repository includes `.github/workflows/deploy-supabase-pages.yml`, which deploys `examples/supabase-demo/` to GitHub Pages on a push to `main`. For each repository copy, open **Settings → Pages**, choose **GitHub Actions** as the source, then run the workflow. The workflow completed successfully, and the deployed page returned HTTP 200 on 2026-12-07 at `https://73454tughan.github.io/taskflow/`. Add that exact URL and the local test URL (`http://localhost:5500/**`) under Supabase Auth's allowed redirect URLs. Keep the Supabase site URL pointed at the real Pages URL.
+2. The repository includes `.github/workflows/deploy-supabase-pages.yml`, which deploys `examples/supabase-demo/` to GitHub Pages on a push to `main`. The workflow succeeded for commit `63162a0`; the deployed page returned HTTP 200 on 2026-12-08 at `https://73454tughan.github.io/taskflow/`. Its `config.js` loads the public project URL and publishable key by default. Keep the Pages URL and local test URL (`http://localhost:5500/**`) in Supabase Auth's allowed redirect URLs.
 
 3. Start the static site locally with:
 
@@ -32,8 +32,8 @@ The first script creates an empty production application schema. It does not cre
    python -m http.server 5500
    ```
 
-4. Open `http://localhost:5500`, enter the project URL and publishable key, then create two synthetic users. Never commit a key or password. The static demo keeps its project settings in page memory.
-5. Verify the CRUD workflow in the actual browser client. For reproducible two-user checks, create two confirmed disposable accounts, set the environment variables listed in `examples/supabase-demo/README.md`, and run `python .\\verify_rls.py` from that directory. It writes `.run/supabase-rls-verification.json`. That report is a real result only after the script connects to the configured project and completes with `passed: true`.
+4. Open `http://localhost:5500`. The demo loads the project's public URL and publishable key from `config.js`; no manual setup is needed. Never commit a secret key or password.
+5. The live CRUD and two-user checks have passed. The runner created two disposable confirmed accounts, verified category/task isolation and owner operations through the live API, captured the browser flows, then removed the accounts and rows. The sanitized result is in `.run/supabase-rls-verification.json`. New public sign-ups still require email confirmation; SMTP is not configured.
 6. Supabase SQL Editor executes with an elevated role and is not a substitute for an authenticated-user RLS test. Before sharing the recording, ensure no password or private credential was recorded.
 
 Email confirmation settings affect whether new test users can sign in immediately. Choose the project setting appropriate for the class demonstration, use disposable email addresses, and document the setting in the recording. Do not disable confirmation on a production project solely to simplify a demo.
@@ -84,9 +84,9 @@ order by tablename, policyname;
 
 ## Current deployment status
 
-- Supabase project `vdjptevyhfriupqxfese` and both SQL scripts are applied. Catalog inspection confirmed the direct-demo tables, RLS policies and grants. One browser account signed in. The redirect allow-list showed the local and GitHub Pages paths; the Site URL value was not confirmed. Two-user RLS runtime verification remains pending.
-- Public repository: `https://github.com/73454tughan/taskflow`. GitHub Pages is live at `https://73454tughan.github.io/taskflow/` and returned HTTP 200 on 2026-12-07.
+- Supabase project `vdjptevyhfriupqxfese` and both SQL scripts are applied. Catalog inspection confirmed the direct-demo tables, RLS policies and grants. Live two-user verification passed 17/17 checks; temporary accounts and rows were removed. New registrations require email confirmation; SMTP is not configured.
+- Public repository: `https://github.com/73454tughan/taskflow`. GitHub Pages is live at `https://73454tughan.github.io/taskflow/`, returned HTTP 200 on 2026-12-08 and loads the default public Supabase configuration.
 - Render CLI is authenticated in the account workspace. Spring Boot is live at `https://taskflow-demo-okrv.onrender.com/`. Deployment of commit `f42a5d0` completed on 2026-12-08; the app page returned HTTP 200 and `/actuator/health` returned HTTP 200 with `status: UP`. The app no longer sends the browser Basic-auth challenge, the hard-coded name greeting was removed, and the PostgreSQL task search handles an empty query.
-- On 2026-12-08, the account owner confirmed live sign-in, task creation, a status update that persisted after signing in again, and deletion of the temporary task. The page reported “Connected to TaskFlow API.” This is manual account-owner confirmation; no independent request log or screen recording was saved.
-- Still pending: two-user Supabase RLS isolation and a real cloud demonstration recording for the affected video section. The Render app account is separate from Supabase Auth.
-- Video upload and course portal submission remain account-holder actions; this workspace contains no upload or submission receipt.
+- On 2026-12-08, an independent Playwright run verified synthetic registration, sign-in, task creation, status update, persistence after reload and fresh sign-in, and deletion on Render. It captured 10 successful API responses and removed the temporary account and rows.
+- Live two-user RLS passed 17/17 checks. Playwright captured 141.6 seconds of direct Supabase and 65.6 seconds of Spring Boot footage. The cloud chapter was refreshed and inserted into the final video.
+- The prior upload at `https://www.youtube.com/watch?v=9mxh8zu5NK0` is superseded by corrected narration on slides 40, 43, 44 and 48. Upload the current `.run/final/taskflow-presentation.mp4` as Unlisted, verify playback, then record its new URL. The course portal has not been submitted.

@@ -4,7 +4,7 @@ This plan defines the three demo slots in `doc/video-assembly.json`: about 15 mi
 
 ## Current assembled video
 
-The current MP4 is `.run/final/taskflow-presentation.mp4` and measures 128.01 minutes (7,680.61 seconds), verified with FFprobe. Its three demonstration slots total about 35.35 minutes. The 10-minute cloud slot contains 207.2 seconds of live browser footage: 141.6 seconds of direct Supabase CRUD/RLS and 65.6 seconds of Spring Boot CRUD/persistence. Live Supabase RLS passed 17 of 17 checks, and both production browser runs verified create, update, reload persistence and cleanup. The rebuilt video reused unaffected presentation and demonstration content; only the cloud chapter was refreshed. Evidence and reports are under `.run/live-cloud-evidence/` and `.run/supabase-rls-verification.json` (local, ignored artifacts).
+The current MP4 is `.run/final/taskflow-presentation.mp4` and measures 126.90 minutes (7,614.23 seconds), verified with FFprobe. Its three demonstration slots total about 35.35 minutes. The 10-minute cloud slot contains 207.2 seconds of live browser footage: 141.6 seconds of direct Supabase CRUD/RLS and 65.6 seconds of Spring Boot CRUD/persistence. Live Supabase RLS passed 17 of 17 checks, and both production browser runs verified create, update, reload persistence and cleanup. Four outdated slide narration tracks (slides 40, 43, 44 and 48) were corrected and rebuilt along with the cloud chapter; all other slide visuals, audio and demo content were reused. Evidence and reports are under `.run/live-cloud-evidence/` and `.run/supabase-rls-verification.json` (local, ignored artifacts).
 
 ## Recording setup
 

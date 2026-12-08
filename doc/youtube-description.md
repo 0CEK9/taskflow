@@ -1,6 +1,6 @@
 # YouTube upload description and chapters
 
-The video has been uploaded at https://www.youtube.com/watch?v=9mxh8zu5NK0. Its YouTube metadata returns the title below. Before submission, confirm that visibility is Unlisted and that the full video plays from a separate browser session. Add this URL to each student's Platon submission.
+The earlier upload at https://www.youtube.com/watch?v=9mxh8zu5NK0 has been superseded. Four stale narration passages were corrected and the final MP4 was rebuilt. Upload the current `.run/final/taskflow-presentation.mp4` with the title below, set visibility to Unlisted, and replace the old URL with the new one after checking playback.
 
 ## Suggested title
 
@@ -23,7 +23,7 @@ Individual contribution statements should be added by each student based on actu
 Repository: https://github.com/73454tughan/taskflow
 Direct Supabase demo: https://73454tughan.github.io/taskflow/
 Spring Boot application: https://taskflow-demo-okrv.onrender.com/
-YouTube video: https://www.youtube.com/watch?v=9mxh8zu5NK0
+Final YouTube URL: add after uploading the corrected MP4. Do not submit the superseded upload URL above.
 
 The editable PowerPoint and source files are in the repository. Add the instructor-approved PowerPoint sharing URL separately when submitting.
 
@@ -43,8 +43,8 @@ Generated from the current FFmpeg build report. Refresh after rebuilding the vid
 01:23:45 Direct Supabase and row-level security
 01:26:23 REST API, SQL and automated tests
 01:36:23 Test evidence and validation
-01:45:10 Production deployment path
-01:52:06 Live Supabase RLS and deployment verification
-02:02:06 Architecture comparison and tradeoffs
-02:04:26 Lessons learned
-02:06:25 Sources and questions
+01:45:26 Production deployment path
+01:51:12 Live Supabase RLS and deployment verification
+02:01:12 Architecture comparison and tradeoffs
+02:03:32 Lessons learned
+02:05:32 Sources and questions

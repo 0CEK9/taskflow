@@ -24,7 +24,7 @@ Both students are listed as project authors. This workspace began without Git hi
 | Path | Request route | Security boundary | Current evidence |
 |---|---|---|---|
 | Spring Boot | Browser → Java REST API → repository → H2 locally or PostgreSQL when configured | Spring authentication, validation and owner-scoped repository queries | Live Render deployment; health is UP. Account-owner-confirmed sign-in and CRUD succeeded on 2026-12-08. |
-| Supabase direct | Browser → Supabase Auth/PostgREST → PostgreSQL | Auth JWT plus RLS on direct-demo tables | Live schema and policies applied; public demo deployed at https://73454tughan.github.io/taskflow/; Auth redirect and two-user verification pending |
+| Supabase direct | Browser → Supabase Auth/PostgREST → PostgreSQL | Auth JWT plus RLS on direct-demo tables | Public demo is preconfigured and deployed at https://73454tughan.github.io/taskflow/; live two-user RLS verification passed 17/17 checks |
 
 The paths deliberately use different tables. Spring owns app_users, categories and tasks. The direct browser demo uses direct_categories and direct_tasks. The browser receives only a Supabase publishable key; database credentials and secret/service-role keys remain server-side.
 
@@ -56,7 +56,7 @@ The static client source is examples/supabase-demo. First create a disposable Su
     Set-Location examples/supabase-demo
     python -m http.server 5500
 
-Open http://localhost:5500 and enter the project's URL and publishable key. The client supports registration, sign-in, category setup, create/read/update/delete, search and status/priority filters. It stores runtime project configuration in page memory.
+Open http://localhost:5500. The demo loads the public project URL and publishable key from config.js by default; no manual project setup is needed. It supports registration, sign-in, category setup, create/read/update/delete, search and status/priority filters. New accounts still require email confirmation; SMTP is not configured for this project.
 
 For a real automated two-user check, create two disposable accounts and set these process environment variables without committing them:
 
@@ -68,25 +68,25 @@ For a real automated two-user check, create two disposable accounts and set thes
     $env:SUPABASE_TEST_USER_B_PASSWORD = 'local-test-password'
     python .\verify_rls.py
 
-Run that command from examples/supabase-demo. The script writes .run/supabase-rls-verification.json. No real two-user report exists yet: the live project has been configured and one account signed in through the browser, but isolation requires two distinct confirmed accounts and a passing run. The local browser transport test uses a mock and does not prove real authentication, RLS or deployment.
+Run that command from examples/supabase-demo to repeat the API checks. The live two-user run for this project passed 17/17 checks through authenticated Supabase requests and browser sessions. The sanitized result is in .run/supabase-rls-verification.json, with Playwright evidence in .run/live-cloud-evidence/. The separate mock-transport UI test is only a local test; it does not replace those live checks.
 
 ## Database, API and deployment
 
-The PostgreSQL application schema is examples/database/schema.sql. RLS and the separate direct-demo tables are in examples/database/supabase-rls.sql. Both scripts have been applied to the live project `vdjptevyhfriupqxfese`; catalog checks confirmed the direct tables, RLS policies and grants. Those catalog checks do not replace the pending two-user runtime test. Read-only and owner-scoped example queries are in examples/database/queries.sql. The API contract is documented in doc/api-documentation.md.
+The PostgreSQL application schema is examples/database/schema.sql. RLS and the separate direct-demo tables are in examples/database/supabase-rls.sql. Both scripts have been applied to the live project `vdjptevyhfriupqxfese`; catalog checks confirmed the direct tables, policies and grants, and the live two-user runtime check passed. Read-only and owner-scoped example queries are in examples/database/queries.sql. The API contract is documented in doc/api-documentation.md.
 
-The public repository is https://github.com/73454tughan/taskflow. The direct Supabase demo is deployed at https://73454tughan.github.io/taskflow/ and returned HTTP 200 on 2026-12-07. The Spring Boot service is deployed at https://taskflow-demo-okrv.onrender.com/; its page and `/actuator/health` returned HTTP 200, with health `UP`, on 2026-12-08. On 2026-12-08, the account owner confirmed sign-in, task creation, status update persisted after signing in again, and task deletion through the live UI. The service includes the browser sign-in prompt and PostgreSQL search fixes. The Supabase redirect list was configured, but the Site URL value and two-user RLS verification are not confirmed. See doc/deployment.md for details.
+The public repository is https://github.com/73454tughan/taskflow. The direct Supabase demo is deployed at https://73454tughan.github.io/taskflow/ and returned HTTP 200 on 2026-12-08. Its public project configuration is loaded automatically. The Spring Boot service is deployed at https://taskflow-demo-okrv.onrender.com/; `/actuator/health` returned HTTP 200 with health `UP` on 2026-12-08. Live browser runs verified CRUD and persistence in both architectures. Supabase two-user RLS checks passed 17/17. See doc/deployment.md for details.
 
 ## Presentation, narration and video
 
-The editable deck has 48 slides. The 13,635-word narration is synchronized across doc/presentation-content.json, doc/presentation-script.md and PowerPoint speaker notes. Verify with:
+The editable deck has 48 slides. The 13,450-word narration is synchronized across doc/presentation-content.json, doc/presentation-script.md and PowerPoint speaker notes. Verify with:
 
     python tools/verify-presentation.py
 
 The local Kokoro workflow uses two English voices, af_heart and am_michael, and produces cached, resumable per-slide WAVs. The FFmpeg pipeline combines each rendered slide with its own narration, inserts three demo clips, and verifies output with FFprobe.
 
-Current local output: .run/final/taskflow-presentation.mp4 — 7,680.69 seconds, or 128.01 minutes, with H.264 video at 1920×1080 and AAC audio. This satisfies the assignment duration threshold and the project's 125–130 minute target. It does not show a live Supabase project or public deployment. The 35.35-minute demo portion combines narrated walkthroughs built from captured local evidence with a short real Playwright UI recording; it is not 35 minutes of continuous screen capture. See doc/compliance-audit.md and doc/submission-checklist.md for evidence boundaries.
+Current local output: .run/final/taskflow-presentation.mp4 — 7,614.23 seconds, or 126.90 minutes, with H.264 video at 1920×1080 and AAC audio. This satisfies the assignment duration threshold and the project's 125–130 minute target. Its 35.35-minute demo portion combines narrated walkthroughs and captured evidence with real Playwright recordings. The cloud chapter includes 207 seconds of live Supabase and Spring browser footage. Four stale narration passages were corrected without changing slide design; only their audio segments were regenerated. See doc/compliance-audit.md and doc/submission-checklist.md for evidence boundaries.
 
-The current YouTube chapter outline and upload description are in doc/youtube-description.md. The video has not been uploaded.
+The current YouTube chapter outline and upload description are in doc/youtube-description.md. The previously supplied YouTube upload has been superseded by corrected slide narration; upload the current local MP4 and use its new URL for submission.
 
 ## Repository map
 
