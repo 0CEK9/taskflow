@@ -1,6 +1,6 @@
 # TaskFlow demonstration recording script
 
-This plan defines the three demo slots in `doc/video-assembly.json`: about 15 minutes for the local application, 10 minutes for the REST API/database/tests, and 10 minutes for Supabase RLS and deployment preparation. The final edit inserts them after slides 32, 38 and 45. The local video uses Playwright-captured screens, local test/API evidence and Kokoro narration. Live Supabase and hosting checks still require a real project and account.
+This plan defines the three demo slots in `doc/video-assembly.json`: about 15 minutes for the local application, 10 minutes for the REST API/database/tests, and 10 minutes for Supabase RLS and deployment. The final edit inserts them after slides 32, 38 and 45. The current video uses Playwright-captured local screens, local test/API evidence and Kokoro narration. Supabase is configured and the Spring service is live; two-user RLS verification and a real cloud screen recording remain outstanding.
 
 ## Current assembled video
 
@@ -201,7 +201,7 @@ Open `http://localhost:5500`, enter the real project URL and publishable key, re
 
 **8:00–9:30 — Deployment configuration.** Show `render.yaml` and the environment-variable names in the Render dashboard with all values hidden. Explain that the production Spring app uses Supabase PostgreSQL with `SPRING_PROFILES_ACTIVE=prod` and validates a schema applied beforehand. Show a public HTTPS health endpoint only after a real deployment exists.
 
-**9:30–10:00 — Actual outcome.** If deployed, show the real URL and `/actuator/health` response. If no deployment is available, show the deployment checklist, state that it is not deployed, and end on the local repository instead of presenting a placeholder URL.
+**9:30–10:00 — Actual outcome.** Show `https://taskflow-demo-okrv.onrender.com/` and its real `/actuator/health` response with `status: UP`. Show the signed-in create/update/delete flow from the recording. The account owner confirmed that the task update persisted after signing in again; no screen recording has been captured yet. State that two-user Supabase RLS verification remains pending. Never show passwords or secret environment values.
 
 ### RLS enabled-state query
 
