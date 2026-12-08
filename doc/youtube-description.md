@@ -18,9 +18,10 @@ The direct Supabase page loads its public project configuration automatically. E
 
 Authors: Tughanbulut Kurtulush (73454) and Cihan Karayigit (70407).
 Allocated topics: B05, Supabase REST API; B08, Java application frameworks. Combined topic: A07, architecture comparison.
-Individual contribution statements should be added by each student based on actual work.
+Each repository copy contains a contribution statement based on the team's reported work allocation. The initial workspace had no Git history to independently verify the division; each student should review and confirm their own statement before submitting.
 
-Repository: https://github.com/73454tughan/taskflow
+Tughan's repository: https://github.com/73454tughan/taskflow
+Cihan's repository copy: https://github.com/0CEK9/taskflow
 Direct Supabase demo: https://73454tughan.github.io/taskflow/
 Spring Boot application: https://taskflow-demo-okrv.onrender.com/
 Final YouTube URL: https://www.youtube.com/watch?v=CNI4OjsNAoI

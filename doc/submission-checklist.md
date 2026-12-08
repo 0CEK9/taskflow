@@ -1,6 +1,6 @@
 # Submission checklist
 
-The official repository guide asks each student to submit an individual repository URL, the shared unlisted YouTube presentation URL and the shared PowerPoint URL. The corrected video is https://www.youtube.com/watch?v=CNI4OjsNAoI; YouTube reports the expected title, Unlisted visibility and 7,615-second duration. Spot-check playback before submitting. The PowerPoint is publicly available at https://github.com/73454tughan/taskflow/blob/main/presentation.pptx; confirm this is an acceptable share URL for the instructor.
+The official repository guide asks each student to submit their own repository URL, the shared unlisted YouTube presentation URL and the shared PowerPoint URL. Tughan's repository is https://github.com/73454tughan/taskflow and Cihan's copy is https://github.com/0CEK9/taskflow. The corrected video is https://www.youtube.com/watch?v=CNI4OjsNAoI; YouTube reports the expected title, Unlisted visibility and 7,615-second duration. Spot-check playback before submitting. The PowerPoint is publicly available at https://github.com/73454tughan/taskflow/blob/main/presentation.pptx; confirm this is an acceptable share URL for the instructor.
 
 ## Local deliverables
 
@@ -26,8 +26,8 @@ The official repository guide asks each student to submit an individual reposito
 - [x] Run live two-user RLS verification and preserve the sanitized local report and browser evidence under `.run/supabase-rls-verification.json` and `.run/live-cloud-evidence/`.
 - [x] Publish the direct demo through GitHub Pages: https://73454tughan.github.io/taskflow/ (HTTP 200 observed 2026-12-08).
 - [x] Publish the project repository from student 73454's GitHub account: https://github.com/73454tughan/taskflow.
-- [ ] Add and review an accurate individual contribution statement in the published repository before submission.
-- [ ] Publish a complete repository copy from student 70407's GitHub account and add an accurate individual contribution statement.
+- [x] Publish a team-reported individual contribution statement in each student's repository copy. Since the workspace began without Git history, these statements record the team's allocation and cannot be verified from earlier commits.
+- [ ] Cihan reviews and confirms his contribution statement before submitting; the README change in his repository was committed from Tuan's workspace.
 - [x] Deploy Spring Boot to Render with provider-stored PostgreSQL secrets: https://taskflow-demo-okrv.onrender.com/; `/actuator/health` returned HTTP 200 with `status: UP` on 2026-12-08.
 - [x] Account owner confirmed live Spring sign-in and task create/read/update/delete on 2026-12-08; status persisted after signing in again and the temporary task was deleted. This Spring account is separate from Supabase Auth.
 - [x] Upload the corrected MP4 as Unlisted; YouTube title and 7,615-second duration match the final local file: https://www.youtube.com/watch?v=CNI4OjsNAoI.
