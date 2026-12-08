@@ -102,10 +102,8 @@ async def main() -> None:
             ))
 
             await page.goto(f"http://127.0.0.1:{server.server_port}/", wait_until="domcontentloaded")
-            await page.locator("#project-url").fill("https://test-project.supabase.co")
-            await page.locator("#publishable-key").fill("sb_publishable_mock")
-            await page.locator("#connect").click()
             await page.locator("#auth-panel").wait_for(state="visible")
+            assert await page.locator("#setup-panel").is_hidden(), "The deployed demo should auto-connect from public defaults."
             await page.locator("#email").fill("student-a@example.test")
             await page.locator("#password").fill("test-password-123")
             await page.locator("#sign-in").click()

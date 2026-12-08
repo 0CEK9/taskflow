@@ -7,14 +7,14 @@ This separate demo uses Supabase Auth and the generated PostgREST API directly f
 1. Create a Supabase project and open SQL Editor.
 2. Run `../database/schema.sql` first, then `../database/supabase-rls.sql`. The first file prepares the Spring backend schema; the second adds isolated `direct_*` tables and browser policies and revokes browser access to the Spring tables.
 3. Open `index.html` from a local static server (for example `python -m http.server 5500`) and browse to `http://localhost:5500`.
-4. Enter the project URL and publishable key. Register a demo email and password, then sign in. Email confirmation may need to be enabled or disabled for the class demonstration.
+4. The deployed page is preconfigured through `config.js` and opens at sign-in. For a different project, edit `config.js` before publishing or leave its values empty to use the setup form. Register or use a confirmed demo email and password, then sign in.
 5. Create, edit, filter, complete and delete tasks. Open browser devtools Network to see direct REST calls. Use a second account to demonstrate that row-level security hides the first account's rows. Verify row isolation through the authenticated browser sessions; the SQL Editor runs with elevated privileges and is not an end-user RLS test.
 
 The form supports full task updates, search and status/priority filters. The browser renders user-provided values with DOM text nodes. Client validation helps the user, while PostgreSQL constraints and RLS remain the authority.
 
 ## Deploy the static demo
 
-The workflow at `.github/workflows/deploy-supabase-pages.yml` publishes this directory to GitHub Pages after it is added to a public repository and GitHub Pages is set to **Build and deployment → GitHub Actions**. The project URL and publishable key are entered at runtime and held in page memory; do not add them, a database password, or a secret/service-role key to the source. After deployment, add the exact Pages URL (including the project path) to Supabase Auth's allowed redirect URLs. The GitHub Actions run reports the real Pages URL after deployment.
+The workflow at `.github/workflows/deploy-supabase-pages.yml` publishes this directory to GitHub Pages after it is added to a public repository and GitHub Pages is set to **Build and deployment → GitHub Actions**. `config.js` contains the project URL and publishable key so visitors do not need to configure a project. These are browser-visible public values; never add a database password or a secret/service-role key to the source. After deployment, add the exact Pages URL (including the project path) to Supabase Auth's allowed redirect URLs. The GitHub Actions run reports the real Pages URL after deployment.
 
 ## Verify real two-user isolation
 

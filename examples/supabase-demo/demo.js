@@ -1,4 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
 
 let client = null;
 let visibleTasks = [];
@@ -278,3 +279,12 @@ $('#sign-out').addEventListener('click', event => withBusy(event.currentTarget, 
   $('#password').value = '';
   notice('Signed out.');
 }));
+
+
+// Connect to the project's public browser API by default.
+if (SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+  $('#project-url').value = SUPABASE_URL;
+  $('#publishable-key').value = SUPABASE_PUBLISHABLE_KEY;
+  $('#setup-panel').hidden = true;
+  $('#connect').click();
+}
